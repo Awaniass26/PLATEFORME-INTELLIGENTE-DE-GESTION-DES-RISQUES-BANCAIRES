@@ -47,13 +47,16 @@ réalise les agrégations multi-tables et compare des modèles de crédit.
 [`04_detection_fraude.ipynb`](notebooks/04_detection_fraude.ipynb) compare les
 modèles fraude, le suréchantillonnage et les seuils sensibles aux coûts.
 [`05_eda_uci_bank_marketing.ipynb`](notebooks/05_eda_uci_bank_marketing.ipynb)
-explore les deux autres jeux UCI.
+explore les deux autres jeux UCI. [`06_regression_lending_club.ipynb`](notebooks/06_regression_lending_club.ipynb)
+compare les modèles de régression de perte de principal à partir d'un split
+temporel.
 
 Les rapports détaillés sont dans
 [`docs/rapport-qualite-home-credit.md`](docs/rapport-qualite-home-credit.md) et
 [`docs/rapport-modeles-home-credit.md`](docs/rapport-modeles-home-credit.md)
 ainsi que [`docs/rapport-detection-fraude.md`](docs/rapport-detection-fraude.md)
-et [`docs/rapport-eda-uci-bank-marketing.md`](docs/rapport-eda-uci-bank-marketing.md).
+et [`docs/rapport-eda-uci-bank-marketing.md`](docs/rapport-eda-uci-bank-marketing.md)
+et [`docs/rapport-regression-lending-club.md`](docs/rapport-regression-lending-club.md).
 
 ## Architecture
 
@@ -88,8 +91,8 @@ et [`docs/rapport-eda-uci-bank-marketing.md`](docs/rapport-eda-uci-bank-marketin
    `DataFrame.info()` et `DataFrame.describe()`.
 2. **EDA Home Credit — première analyse terminée :** qualité, valeurs
    manquantes, distributions, valeurs extrêmes, corrélations, tests
-   statistiques et nettoyage du code sentinelle. Étendre ensuite l'EDA aux
-   autres jeux.
+   statistiques et nettoyage du code sentinelle. L'EDA UCI Credit Card et
+   Bank Marketing est également disponible dans le notebook `05`.
 3. **Home Credit — implémenté :** agrégations historiques
    pour `bureau`, `previous_application` et `installments_payments` ;
    prétraitement scikit-learn ajusté dans les pipelines après le découpage
@@ -102,6 +105,11 @@ et [`docs/rapport-eda-uci-bank-marketing.md`](docs/rapport-eda-uci-bank-marketin
 5. **EDA UCI Credit Card et Bank Marketing — terminée :** contrôles qualité,
    tests statistiques exploratoires, analyse des codes inconnus et repérage de
    la fuite de cible `duration`.
+6. **Régression Lending Club — implémentée :** cible de perte nette observée
+   sur les prêts clôturés, échantillonnage reproductible par blocs, split
+   temporel anti-leakage, comparaison de régressions et analyse des résidus.
+   Les performances et les limites liées aux prêts censurés sont détaillées
+   dans le rapport dédié.
 
 La revue des coûts de fraude reste à confirmer avec les responsables métier :
 les ratios fournis dans le notebook sont des scénarios illustratifs.
