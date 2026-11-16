@@ -49,14 +49,16 @@ modèles fraude, le suréchantillonnage et les seuils sensibles aux coûts.
 [`05_eda_uci_bank_marketing.ipynb`](notebooks/05_eda_uci_bank_marketing.ipynb)
 explore les deux autres jeux UCI. [`06_regression_lending_club.ipynb`](notebooks/06_regression_lending_club.ipynb)
 compare les modèles de régression de perte de principal à partir d'un split
-temporel.
+temporel. [`07_segmentation_anomalies_bank_marketing.ipynb`](notebooks/07_segmentation_anomalies_bank_marketing.ipynb)
+segmente les clients et profile des observations atypiques sans fuite de cible.
 
 Les rapports détaillés sont dans
 [`docs/rapport-qualite-home-credit.md`](docs/rapport-qualite-home-credit.md) et
 [`docs/rapport-modeles-home-credit.md`](docs/rapport-modeles-home-credit.md)
 ainsi que [`docs/rapport-detection-fraude.md`](docs/rapport-detection-fraude.md)
 et [`docs/rapport-eda-uci-bank-marketing.md`](docs/rapport-eda-uci-bank-marketing.md)
-et [`docs/rapport-regression-lending-club.md`](docs/rapport-regression-lending-club.md).
+et [`docs/rapport-regression-lending-club.md`](docs/rapport-regression-lending-club.md)
+et [`docs/rapport-segmentation-bank-marketing.md`](docs/rapport-segmentation-bank-marketing.md).
 
 ## Architecture
 
@@ -110,6 +112,10 @@ et [`docs/rapport-regression-lending-club.md`](docs/rapport-regression-lending-c
    temporel anti-leakage, comparaison de régressions et analyse des résidus.
    Les performances et les limites liées aux prêts censurés sont détaillées
    dans le rapport dédié.
+7. **Segmentation client et anomalies — implémentée :** K-Means avec choix de
+   k par silhouette, visualisation PCA, profils métier et Isolation Forest sur
+   Bank Marketing. Les anomalies n'ayant pas de vérité terrain, leur analyse
+   reste descriptive et le seuil utilisé est explicitement exploratoire.
 
 La revue des coûts de fraude reste à confirmer avec les responsables métier :
 les ratios fournis dans le notebook sont des scénarios illustratifs.

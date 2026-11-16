@@ -31,3 +31,16 @@ premières lignes de chaque CSV, pas sur l'ensemble des fichiers.
 
 Ce relevé est un point de départ, pas encore l'audit approfondi des valeurs
 manquantes, outliers, corrélations et biais.
+
+## Segmentation Bank Marketing — étape 7
+
+L'analyse du notebook
+[`07_segmentation_anomalies_bank_marketing.ipynb`](../notebooks/07_segmentation_anomalies_bank_marketing.ipynb)
+utilise les 45 211 lignes de `bank-full.csv` (aucun doublon ni NaN explicite).
+K-Means retient deux segments parmi les valeurs de k comparées (2 à 8) :
+silhouette de recherche 0,2820 et silhouette finale échantillonnée 0,2749.
+Le rapport
+[`rapport-segmentation-bank-marketing.md`](./rapport-segmentation-bank-marketing.md)
+présente les profils, les diagnostics PCA et les limites d'Isolation Forest.
+Le taux de contamination de 3 % est un réglage exploratoire, car le dataset ne
+contient pas d'étiquette de vérité terrain pour les anomalies.
