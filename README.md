@@ -51,6 +51,14 @@ explore les deux autres jeux UCI. [`06_regression_lending_club.ipynb`](notebooks
 compare les modèles de régression de perte de principal à partir d'un split
 temporel. [`07_segmentation_anomalies_bank_marketing.ipynb`](notebooks/07_segmentation_anomalies_bank_marketing.ipynb)
 segmente les clients et profile des observations atypiques sans fuite de cible.
+[`08_interpretabilite_comparaison_globale.ipynb`](notebooks/08_interpretabilite_comparaison_globale.ipynb)
+compare et explique les modèles avec SHAP, calibration et diagnostics de groupes.
+
+Les métriques globales mesurées sont résumées dans
+[`docs/model-comparison.csv`](docs/model-comparison.csv). La comparaison porte
+sur des tâches et splits différents ; elle n'est pas un classement des risques.
+Les résultats SHAP, calibration et limites éthiques sont dans
+[`docs/rapport-interpretabilite.md`](docs/rapport-interpretabilite.md).
 
 Les rapports détaillés sont dans
 [`docs/rapport-qualite-home-credit.md`](docs/rapport-qualite-home-credit.md) et
@@ -75,12 +83,13 @@ et [`docs/rapport-segmentation-bank-marketing.md`](docs/rapport-segmentation-ban
 │   └── processed/           # Données prêtes pour les modèles
 ├── docs/                    # Cadrage, inventaire et rapports
 ├── notebooks/               # Exploration et modélisation documentées
+├── app.py                   # Démonstration Streamlit
+├── models/                  # Pipelines joblib versionnés et manifeste SHA-256
 ├── src/
 │   ├── data/                # Chargement et validation des données
 │   ├── features/            # Construction des variables
 │   ├── pipelines/           # Prétraitement et entraînement
 │   └── evaluation/          # Métriques et rapports de modèles
-├── models/                  # Modèles entraînés, non suivis par Git
 ├── reports/                 # Figures et résultats générés
 ├── tests/
 ├── .gitignore
@@ -116,6 +125,14 @@ et [`docs/rapport-segmentation-bank-marketing.md`](docs/rapport-segmentation-ban
    k par silhouette, visualisation PCA, profils métier et Isolation Forest sur
    Bank Marketing. Les anomalies n'ayant pas de vérité terrain, leur analyse
    reste descriptive et le seuil utilisé est explicitement exploratoire.
+8. **Interprétabilité et comparaison globale — implémentées :** SHAP global et
+   local pour Home Credit, fraude et Lending Club ; calibration Platt fraude,
+   recherche ciblée de paramètres et diagnostics descriptifs par groupes.
+9. **Application et pipelines — implémentés :** démo Streamlit pour scoring,
+   fraude et segmentation ; pipelines joblib, seuils et manifeste d'empreintes
+   versionnés dans `models/`.
+10. **Documentation finale — disponible :** rapports, comparaison des modèles,
+    guide de démarrage, présentation et checklist de validation.
 
 La revue des coûts de fraude reste à confirmer avec les responsables métier :
 les ratios fournis dans le notebook sont des scénarios illustratifs.
@@ -131,6 +148,18 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
+Lancer l'application de démonstration depuis la racine avec :
+
+```bash
+streamlit run app.py
+```
+
+Les données brutes ne sont pas nécessaires pour lancer l'application : les
+artefacts de modèles sont versionnés ; les écrans acceptent les fichiers
+compatibles ou proposent un formulaire fictif pour Home Credit. Le formulaire
+Home Credit ne renseigne pas les historiques multi-tables et son résultat est
+donc incomplet. Les fichiers d'entrée importés ne sont pas conservés sur disque.
+
 Les notebooks sont prévus pour être lancés depuis la racine du dépôt. Vérifier
 que les fichiers attendus sont présents sous `data/raw/<jeu>/` avant l'analyse.
 Les données brutes ne doivent pas être ajoutées au dépôt Git.
@@ -140,3 +169,8 @@ Les données brutes ne doivent pas être ajoutées au dépôt Git.
 Les analyses doivent signaler les données manquantes, les biais potentiels et
 les limites de représentativité. Les mesures de performance ne suffisent pas à
 justifier une décision automatisée concernant une personne.
+
+Le rapport de synthèse est dans
+[`docs/rapport-final.md`](docs/rapport-final.md), avec la présentation dans
+[`docs/presentation-projet.md`](docs/presentation-projet.md) et la checklist
+dans [`docs/checklist-livraison.md`](docs/checklist-livraison.md).

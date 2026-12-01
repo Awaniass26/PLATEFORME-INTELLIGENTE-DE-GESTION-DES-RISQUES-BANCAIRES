@@ -1,0 +1,64 @@
+{
+  "artifact_format": "joblib trusted local project artifacts",
+  "created_by": "scripts/build_deployment_artifacts.py",
+  "runtime_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "shap": "0.54.1",
+    "streamlit": "1.67.0"
+  },
+  "models": {
+    "home_credit": {
+      "file": "home_credit_best_pipeline.joblib",
+      "sha256": "59a481a7bc67302b60abf9ac4e35e7d4608c27c4659434f99cebdbfc36fdbe9f",
+      "size_bytes": 276968,
+      "model_type": "XGBClassifier",
+      "input_feature_count": 252,
+      "target": "probabilité de défaut Home Credit"
+    },
+    "fraud": {
+      "file": "fraud_best_pipeline.joblib",
+      "sha256": "832ec3c3ca596e282ee8812fcbe33a8517940a657df564e780bd61e8d32832d3",
+      "size_bytes": 142453,
+      "model_type": "XGBClassifier",
+      "input_feature_count": 29,
+      "target": "probabilité de fraude sur données anonymisées"
+    },
+    "lending_club": {
+      "file": "lending_club_best_regressor.joblib",
+      "sha256": "1a6b90fd031a6fd75b39e0bac5ee392acf3f6f0e2253329dfb11183d451abd62",
+      "size_bytes": 213925,
+      "model_type": "XGBRegressor",
+      "input_feature_count": 41,
+      "target": "perte nette de principal Lending Club observée"
+    },
+    "bank_marketing_segmentation": {
+      "file": "bank_marketing_segmentation.joblib",
+      "sha256": "9ab2128f57f75e45b96076f18efaa8beafccfda380a2a33c70e45b872d1da5b6",
+      "size_bytes": 696736,
+      "model_type": "KMeans + IsolationForest",
+      "input_feature_count": 12,
+      "target": "segments exploratoires et profils atypiques"
+    },
+    "fraud_probability_calibrator": {
+      "file": "fraud_probability_calibrator.joblib",
+      "sha256": "fcbf825f7afa3478eaa3b1b3cc1a546872d96b4e2fc70552803b9bade6ea0985",
+      "size_bytes": 553,
+      "model_type": "LogisticRegression (Platt scaling)",
+      "input_feature_count": 1,
+      "target": "calibration of the fraud model probability"
+    }
+  },
+  "decision_thresholds": {
+    "fraud": {
+      "threshold": 0.7726064920425415,
+      "false_negative_cost": 10,
+      "false_positive_cost": 1,
+      "calibration": "raw model probabilities; threshold selected on validation"
+    }
+  }
+}

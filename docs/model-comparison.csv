@@ -1,0 +1,17 @@
+module,modele,split,metrique,valeur,unite,interpretation
+Home Credit,XGBoost,validation stratifiée,ROC-AUC,0.780541,score,Qualité de classement
+Home Credit,XGBoost,validation stratifiée,PR-AUC average precision,0.279171,score,Base de défaut 8.07 pour cent
+Home Credit,XGBoost,validation stratifiée,Rappel au seuil 0.5,0.684592,proportion,Seuil de démonstration non optimisé
+Fraude,XGBoost pondéré,validation temporelle,ROC-AUC,0.978340,score,Modèle choisi sur validation
+Fraude,XGBoost pondéré,validation temporelle,PR-AUC average precision,0.778937,score,Base de fraude très faible
+Fraude,XGBoost pondéré,test temporel,PR-AUC average precision,0.797184,score,Seuil choisi exclusivement sur validation
+Fraude,XGBoost pondéré,test temporel,Précision au seuil 0.772606,0.826087,proportion,18 FN et 12 FP sur le test
+Fraude,XGBoost pondéré,test temporel,Rappel au seuil 0.772606,0.760000,proportion,Seuil de coût illustratif 10 pour 1
+Lending Club,XGBoost,validation temporelle,MAE,2419.04,dollar,Perte de principal observée en régression
+Lending Club,XGBoost,validation temporelle,RMSE,4383.30,dollar,Perte de principal observée en régression
+Lending Club,XGBoost,validation temporelle,R2,0.206285,score,Perte de principal observée en régression
+Lending Club,XGBoost,test temporel,MAE,3005.24,dollar,Perte de principal observée en régression
+Lending Club,XGBoost,test temporel,RMSE,5495.31,dollar,Perte de principal observée en régression
+Lending Club,XGBoost,test temporel,R2,0.157141,score,Perte de principal observée en régression
+Bank Marketing,K-Means,échantillon de recherche,Silhouette k égal 2,0.282029,score,Deux segments retenus parmi k égal 2 à 8
+Bank Marketing,K-Means,échantillon final,Silhouette k égal 2,0.274900,score,Calcul échantillonné sur 3000 lignes
